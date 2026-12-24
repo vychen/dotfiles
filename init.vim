@@ -20,7 +20,7 @@ Plug 'epeli/slimux'                    " Sends lines to tmux panes
 Plug 'farmergreg/vim-lastplace'        " Restores last cursor position
 Plug 'fatih/vim-go'                    " Golang
 Plug 'flazz/vim-colorschemes'          " Additional colorschemes
-Plug 'JCLiang/vim-cscope-utils'        " Reloads ctags/cscope using <leader>ca
+" Plug 'JCLiang/vim-cscope-utils'        " Reloads ctags/cscope using <leader>ca
 Plug 'junegunn/fzf.vim'                " Integration with fzf.
 Plug 'lervag/vimtex'                   " Latex, <leader>l mappings
 Plug 'majutsushi/tagbar'               " Tags for code summary
@@ -29,13 +29,16 @@ Plug 'motus/pig.vim'                   " Pig syntax
 Plug 'NLKNguyen/papercolor-theme'      " PaperColor colorscheme
 Plug 'nvie/vim-flake8'                 " Static checker for python
 Plug 'prabirshrestha/async.vim'        " Normalize async jobs
-Plug 'prabirshrestha/vim-lsp'          " Language server protocl
+" Plug 'prabirshrestha/vim-lsp'          " Language server protocl
 Plug 'tpope/vim-fugitive'              " Github
 Plug 'vim-airline/vim-airline'         " Status line
 Plug 'vim-airline/vim-airline-themes'  " Status line theme
-Plug 'vim-scripts/indentpython.vim'    " Auto-indent for python
 Plug 'vim-scripts/LargeFile'           " Disables features for large files
 Plug 'vim-scripts/vim-gradle'          " Gradle syntax
+Plug 'Julian/lean.nvim'
+Plug 'neovim/nvim-lspconfig'
+Plug 'nvim-lua/plenary.nvim'
+
 call plug#end()
 """""" END OF PLUG CONFIGURATION """""""""""""""
 filetype plugin indent on
@@ -60,7 +63,8 @@ set autoindent
 augroup style
   au FileType make setlocal noexpandtab
   au FileType go setlocal noexpandtab ts=2 sw=2
-  au FileType py setlocal sts=2 ff=unix
+  " au FileType py setlocal sts=2 ff=unix
+  au FileType python setlocal ts=2 sts=2 sw=2 expandtab ff=unix
   au FileType text setlocal syntax=conf
 augroup END
 
@@ -83,11 +87,8 @@ set ruler
 set textwidth=80
 
 " Enable copying
-set mouse+=a
-if &term =~ '^screen'
-    " tmux knows the extended mouse mode
-    set ttymouse=xterm2
-endif
+set mouse=a
+set clipboard+=unnamedplus
 
 " Sets backspace functionalty.
 set backspace=indent,eol,start
